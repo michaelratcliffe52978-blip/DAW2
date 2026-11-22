@@ -1,0 +1,29 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>EJERCICIO 3</title>
+
+    <script src="contador-clicks.js" defer></script>
+</head>
+
+<body>
+
+    <h1>Mi contador</h1>
+
+    <contador-clicks inicio="2" max="5"></contador-clicks>
+
+    <script>
+
+        let contador = document.querySelector("contador-clicks");
+
+        contador.addEventListener("cambio", function(e) {
+            console.log(e.detail);
+        });
+
+    </script>
+
+</body>
+</html>

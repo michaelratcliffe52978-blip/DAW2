@@ -6,14 +6,26 @@ class SaludoPersonal extends HTMLElement {
         this.attachShadow({ mode: "open" });
 
         this.shadowRoot.innerHTML = `
-            <p>Hola, {{ nombre }}</p>
+            <p></p>
         `;
 
 
     }
 
+    static get observedAttributes() {
+        return ["nombre", "color"];
+    }
 
     connectedCallback () {
+        this.actualizarSaludo();
+    }
+
+    attributeChangedCallback () {
+        this.actualizarSaludo();
+    }
+
+
+    actualizarSaludo() {
         let nombre = this.getAttribute("nombre");
 
         if(nombre === null){
@@ -25,12 +37,17 @@ class SaludoPersonal extends HTMLElement {
 
         saludo.textContent = "Hola, " + nombre;
 
+        let color = this.getAttribute("color");
 
+        if(color !== null){
+            saludo.style.color = color; //aplicamos el color que hemos puesto en index
+        }
     }
 
-
-
-
 }
+
+
+
+
 
 customElements.define("saludo-personal", SaludoPersonal);

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>EJERCICIO 2</title>
+
+    <script src="tarjeta-usuario.js" defer></script> <!-- defer hace que el JavaScript se ejecute cuando el HTML ya se ha leído -->
+</head>
+
+<body>
+
+    <template id="plantilla-tarjeta">
+        <style>
+            .tarjeta {
+                border: 2px solid black;
+                border-radius: 8px;
+                padding: 15px;
+                width: 250px;
+                margin-bottom: 10px;
+            }
+
+            .rol {
+                background-color: blue;
+                color: white;
+                padding: 3px;
+                border-radius: 5px;
+            }
+        </style>
+
+        <div class="tarjeta">
+            <h3><slot name="nombre">Sin nombre</slot></h3>
+
+            <p><slot name="email">Sin correo</slot></p>
+
+            <span class="rol"></span>
+        </div>
+
+    </template>
+
+
+    <tarjeta-usuario rol="Alumno">
+        <span slot="nombre">Michael García</span>
+        <span slot="email">michael@gmail.com</span>
+    </tarjeta-usuario>
+
+
+    <tarjeta-usuario rol="Profesor">
+        <span slot="nombre">Nieves</span>
+    </tarjeta-usuario>
+
+    <tarjeta-usuario rol="Alumno">
+        <span slot="nombre">Prueba</span>
+        <span slot="email">prueba@gmail.com</span>
+    </tarjeta-usuario>
+
+</body>
+</html>
