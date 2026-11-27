@@ -1,5 +1,8 @@
 <script setup> //<script setup>: forma más sencilla y directa de hacerlo en Vue.
-    import { reactive, computed } from 'vue';
+    import { reactive, computed } from 'vue'; //ref sirve para objetos y para variables y reactive solo sirve para objetos
+                                                //ref hay que poner el .value pero con reactive NO
+                                                //computed es cuando estas haciendo ALGO, una transformación, una función, ESTAR HACIENDO ALGO
+                                                //MEJOR USAR COMPUTED que usar un método, ya que computed lo hace todo automaticamente
     
     const producto = reactive({ 
         nombre: 'Teclado',

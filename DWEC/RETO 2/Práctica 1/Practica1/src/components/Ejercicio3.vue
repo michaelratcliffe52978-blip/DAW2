@@ -1,5 +1,5 @@
 <script setup> //<script setup>: forma más sencilla y directa de hacerlo en Vue.
-    import { reactive, computed } from 'vue';
+    import { reactive, computed } from 'vue'; //ref sirve para objetos y para variables y reactive solo sirve para objetos
     
     const jugador = reactive({ 
         nombre: 'Pepe',

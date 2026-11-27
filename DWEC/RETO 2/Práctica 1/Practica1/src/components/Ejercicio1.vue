@@ -1,4 +1,5 @@
 <script setup> //<script setup>: forma más sencilla y directa de hacerlo en Vue.
+    //ref sirve para objetos y para variables y reactive solo sirve para objetos
     //IMPORTAMOS FUNCIONES DE VUE
     import { ref, computed } from 'vue';
     
