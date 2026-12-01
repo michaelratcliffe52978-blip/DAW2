@@ -1,0 +1,61 @@
+//Includes
+@use "sass:map";
+
+//Variable
+$color-primario:#fff;
+$color-secundario:#333;
+$color-contraste: rgb(155, 111, 145);
+
+$navbar-background-color:
+
+$main-container-width:80%;
+
+$border-radius:(
+    "pequeño":0.2rem,
+    "mediano":1rem,
+    "grande":2rem
+);
+
+.container{
+    width: $main-container-width;
+    margin: 0 auto;
+}
+
+
+nav{
+    background-color: $navbar-background-color;
+    padding: 0.2rem;
+
+    ul{
+        li.active{
+            color:$color-primario;
+        }
+        li{
+            display: inline-block;
+            padding-left: 1rem;
+            padding-right: 1rem;
+            color: $color-secundario;
+            
+            a{
+                text-decoration:none;
+            }
+        }
+    }
+    
+    display: flex;
+}
+
+figure.card{
+    border: $border-width $border-style $border-color;
+    border-radius: map.get($border-radius, "mediano");
+    display: inline-blocK;
+    padding:1rem;
+    width: $figure-width;
+
+    img{
+        border-radius: map.get($borer-radius, "grande");
+        max-width:100%;
+    }
+
+}
+

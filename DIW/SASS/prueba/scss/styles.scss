@@ -1,0 +1,27 @@
+//Includes
+@use "sass:map";
+
+//Variable
+$mi_color: blue;
+
+$mis_colores:(
+    "rojo": red,
+    "azul": blue,
+    "verde": green
+);
+
+h1{
+    color: $mi_color;
+}
+
+
+
+.bloque {
+    h2{
+        color:map.get($mis_colores, "rojo");
+    }
+    
+    p{
+        color: map.get($mis_colores, "verde");
+    }
+}
