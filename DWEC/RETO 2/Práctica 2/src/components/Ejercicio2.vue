@@ -1,4 +1,4 @@
-// (v-model)
+
 <script setup> //<script setup>: forma más sencilla y directa de hacerlo en Vue.
     import { ref } from 'vue'; //ref sirve para objetos y para variables y reactive solo sirve para objetos
     
