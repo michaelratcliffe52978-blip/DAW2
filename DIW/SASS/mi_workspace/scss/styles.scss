@@ -1,0 +1,26 @@
+//Includes
+@use "colores" as c;
+
+//Mixins
+@mixin tarjeta($color_relleno:white){
+    background-color: $color_relleno;
+    border: 5px solid black;
+    border-radius: 25px;
+}
+
+h1 {
+    color: c.$color_titulo;
+}
+
+.container {
+    @include tarjeta(c.$color_fondo_tarjeta);
+    padding: 1rem;
+    margin-bottom: 1rem;
+    color:white;
+}
+
+.container-list {
+    @debug "he pasado x container-list #{c.$color_fondo_tarjeta}";
+    @extend .container;
+    font-size: 24px;
+}

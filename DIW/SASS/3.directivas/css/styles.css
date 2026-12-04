@@ -1,0 +1,60 @@
+nav {
+  background-color: rgb(173, 92, 132);
+  padding: 0.2rem;
+  height: 3rem;
+  align-items: center;
+  display: flex;
+}
+nav ul li a {
+  color: white;
+}
+nav ul li {
+  display: inline-block;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  color: white;
+}
+nav ul li a {
+  text-decoration: none;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+.imagenes {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 1rem;
+}
+
+.container_img {
+  background-color: white;
+  border: 1px solid black;
+  border-radius: 25px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  color: black;
+  text-align: center;
+  height: 6rem;
+}
+
+.container_img img {
+  width: 200px;
+  border-radius: 30px;
+}
+
+table {
+  margin: 0 auto;
+  border: 1px solid black;
+}
+
+table tbody tr td {
+  background-color: #ccc;
+}
+table tbody tr td:nth-child(odd) {
+  background-color: #888;
+}
+
+/*# sourceMappingURL=styles.css.map */

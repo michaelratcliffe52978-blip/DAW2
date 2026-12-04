@@ -1,0 +1,73 @@
+$color: #3498db;
+
+body {
+  background: $color;
+
+  h1 {
+    color: white;
+  }
+}
+
+
+
+
+@each $k, $v in $btn-colors {
+    .btn-#{$k}{
+
+    }
+}
+
+table {
+    border-colapse: collapse;
+}
+
+th,
+td{
+
+}
+
+$color-col-pares: #ccc;
+$color-col-impares: #888;
+
+@function colorColumna($numCol) {
+    @if $numCol % 2 == 0 {
+        @return $color-col-pares
+    }
+    @else {
+        @return $color-col-impares
+    }
+}
+
+//Establezco el bumero maximo de columnas
+$inicio: 1;
+$fin: 11;
+
+@for $num from $inicio through $fin {
+    tbody tr td:nth-child(#{$num}){
+        background-color: colorColumna($num);
+    }
+}
+
+
+//Sistema de maquetacion
+
+.row {
+    display: flex;
+}
+
+.row > * {
+    border: 1px solid black;
+    height: 100%;
+}
+
+$num_elementos: 8;
+
+@function anchuraCol($i){
+    @return calc($i/$num_elementos)*100+ "%";
+}
+
+@for $i from 1 through $num_elementos {
+.row > .col-#{$i}{
+    width: ;
+}
+}
