@@ -1,14 +1,32 @@
 <script setup>
 import { ref } from 'vue'
+
 import { useRouter } from 'vue-router'
 import { useUsuarioStore } from '@/stores/usuario'
-import MenuNav from '@/components/MenuNav. vue'
 
 const store = useUsuarioStore()
 const router = useRouter()
 
 const id = ref('')
 const pas = ref('')
+
+const opciones = {
+  TransaccionCuentaDestinoMia;
+}
+const seleccion = ref('');
+
+
+
+
+
+const cuentaOrigen = ref('');
+const cuentaDestino = ref('');
+const d = ref('');
+
+
+const opcionSeleccionada = ref('');
+
+
 
 function iniciarSesion(){
   if (store.login(id.value, pas.value)) {

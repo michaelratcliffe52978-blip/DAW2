@@ -7,8 +7,8 @@ const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     { path: '/', name: 'home', component: HomeView, },
-    { path: '/consultas', name: 'consultas', component: ConsultasView, },
-    { path: '/transacciones', name: 'transacciones', component: TransaccionesView, }
+    { path: '/consultas', name: 'consultas', component: () => import('../views/ConsultasView.vue') },
+    { path: '/transacciones', name: 'transacciones', component: () => import('../views/TransaccionesView.vue') }
   ],
 })
 

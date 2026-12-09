@@ -1,0 +1,22 @@
+[
+    {
+        "id":1,
+        "nombre": "Juan Perez",
+        "cuentas" : [
+        {
+            "numeroCuenta":"123456789",
+            "saldo": 1000.00,
+            "movimientos": [
+                {
+                    "fecha": "2024-12-11",
+                    "tipo": "Depósito",
+                    "importe": 500.00
+                },
+                {
+
+                }
+            ]
+        }
+    ]
+}
+]

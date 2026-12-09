@@ -3,13 +3,8 @@
 </script>
 
 <template>
-    <h2>Consultas</h2>
-        <ul>
-            <li></li>
-        </ul>
-    <h2>Lista de movimientos:</h2>
-        <ul>
-            <li></li>
-        </ul>
-</template>
+<div>
+    <h3>Consultas</h3>
+    <MostrarCuentas></MostrarCuentas>
+</div></template>
 
