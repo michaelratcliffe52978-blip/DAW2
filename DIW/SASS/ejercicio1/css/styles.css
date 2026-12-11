@@ -1,9 +1,9 @@
-/* Error: expected ";".
+/* Error: Undefined variable.
  *    ,
- * 11 | $main-container-width:80%;
- *    |                      ^
+ * 62 |     width: $figure-width;
+ *    |            ^^^^^^^^^^^^^
  *    '
- *   scss\styless.scss 11:22  root stylesheet */
+ *   scss\styless.scss 62:12  root stylesheet */
 
 body::before {
   font-family: "Source Code Pro", "SF Mono", Monaco, Inconsolata, "Fira Mono",
@@ -13,5 +13,5 @@ body::before {
   padding: 1em;
   margin-bottom: 1em;
   border-bottom: 2px solid black;
-  content: 'Error: expected ";".\a    \2577 \a 11 \2502  $main-container-width:80%;\d\a    \2502                       ^\a    \2575 \a   scss\\styless.scss 11:22  root stylesheet';
+  content: "Error: Undefined variable.\a    \2577 \a 62 \2502      width: $figure-width;\d\a    \2502             ^^^^^^^^^^^^^\a    \2575 \a   scss\\styless.scss 62:12  root stylesheet";
 }

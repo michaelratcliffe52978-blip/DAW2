@@ -1,31 +1,41 @@
 //Includes
 @use "sass:map";
 
+//Paletas de colores
 //Variable
 $color-primario:#fff;
 $color-secundario:#333;
 $color-contraste: rgb(155, 111, 145);
 
-$navbar-background-color:
+//Colores barra de menú
+$navbar-background-color: $color-contraste;
 
+//Colores del borde
+$border-color: $color-secundario;
+
+//Estilos para el contenedror general de mi pagina
 $main-container-width:80%;
-
-$border-radius:(
-    "pequeño":0.2rem,
-    "mediano":1rem,
-    "grande":2rem
-);
 
 .container{
     width: $main-container-width;
     margin: 0 auto;
 }
 
+//Estilos para los bordes
+$border-width: 0.1rem;
+$border-style: solid;
 
+$border-radius: (
+    "pequeño": 0.2rem,
+    "mediano": 1rem,
+    "grande": 2rem
+);
+
+/*Estilos para el nav*/
+//Usando anidamiento crear la hoja de estilos para un menú
 nav{
     background-color: $navbar-background-color;
     padding: 0.2rem;
-
     ul{
         li.active{
             color:$color-primario;
@@ -41,10 +51,9 @@ nav{
             }
         }
     }
-    
-    display: flex;
 }
 
+/*Estilos para figure.card*/
 figure.card{
     border: $border-width $border-style $border-color;
     border-radius: map.get($border-radius, "mediano");
@@ -57,5 +66,10 @@ figure.card{
         max-width:100%;
     }
 
+    figcaption{
+        font-size: 0.8rem;
+        margin: 0.5rem;
+        text-align: center;
+    }
 }
 

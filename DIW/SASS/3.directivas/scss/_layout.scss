@@ -1,0 +1,30 @@
+//Sistema de maquetacion
+
+//Padre de cada fila
+.row {
+    display: flex;
+}
+//Les doy un borde y una altura para distinguirlos
+//Solo valida para el ejemplo
+.row > * {
+    border: 1px solid black;
+    height: 150px;
+}
+
+//Numero de elementos máximos que voy a tener
+$num_elementos: 8;
+
+//Función que devuelve la anchura correspondiente al elemento
+@function anchuraCol($i){
+    @return calc($i/$num_elementos)*100+ "%";
+}
+
+//Bucle para generar las clases
+@for $i from 1 through $num_elementos {
+.row > .col-#{$i}{
+    width: #{anchuraCol($i)};
+  }
+}
+
+
+

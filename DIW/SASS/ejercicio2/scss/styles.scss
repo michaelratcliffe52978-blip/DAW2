@@ -1,40 +1,55 @@
-$color: #3498db;
+//EL EXMAEN SERÁ UN EJERCICIO COMO ESTE Y EL HTML NOS LO DARÁ 
 
-body {
-  background: $color;
+//Sistemas de colores
+$color-error: #ff0000;
+$color-warning: rgb(239, 241, 120);
+$color-accepted: rgb(55, 138, 0);
+$color-normal: rgb(0, 110, 255);
 
-  h1 {
-    color: white;
-  }
-}
+$btn-colors: (
+    "error": $color-error,
+    "warning": $color-warning,
+    "accepted": $color-accepted,
+    "normal": $color-normal
+);
 
-
-
-
-@each $k, $v in $btn-colors {
-    .btn-#{$k}{
-
+.btn {
+    display: inline-block;
+    border-radius: $border-radius;
+    padding: 0.5rem;
+    &:hover{
+        box-shadow: ($btn-radius / 2) ($btn-radius / 2) 0 #888;
     }
 }
 
+//Clase adicional 
+@each $k, $v in $btn-colors {
+    .btn-#{$k}{
+        background-color: $v;
+    }
+}
+
+//Estilos generela para la tabla
 table {
-    border-colapse: collapse;
+    border-collapse: collapse;
 }
 
 th,
 td{
-
+    border: 1p solid balck;
+    padding: 1rem;
 }
 
+//Colores para las columnas
 $color-col-pares: #ccc;
 $color-col-impares: #888;
 
 @function colorColumna($numCol) {
     @if $numCol % 2 == 0 {
-        @return $color-col-pares
+        @return $color-col-pares;
     }
     @else {
-        @return $color-col-impares
+        @return $color-col-impares;
     }
 }
 
@@ -48,26 +63,33 @@ $fin: 11;
     }
 }
 
-
 //Sistema de maquetacion
 
+//Padre de cada fila
 .row {
     display: flex;
 }
-
+//Les doy un borde y una altura para distinguirlos
+//Solo valida para el ejemplo
 .row > * {
     border: 1px solid black;
-    height: 100%;
+    height: 150px;
 }
 
+//Numero de elementos máximos que voy a tener
 $num_elementos: 8;
 
+//Función que devuelve la anchura correspondiente al elemento
 @function anchuraCol($i){
     @return calc($i/$num_elementos)*100+ "%";
 }
 
+//Bucle para generar las clases
 @for $i from 1 through $num_elementos {
 .row > .col-#{$i}{
-    width: ;
+    width: #{anchuraCol($i)};
+  }
 }
-}
+
+
+

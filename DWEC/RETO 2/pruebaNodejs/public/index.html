@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title>CRUD alumnos</title></head>
+<body>
+<h1>Alumnos</h1>
+
+<form id="form">
+  <input type="hidden" id="id">
+  <input id="nombre" placeholder="Nombre" required>
+  <input id="dni" placeholder="DNI" maxlength="9" required>
+  <input id="direccion" placeholder="Dirección" required>
+  <button>Guardar</button>
+</form>
+<p id="msg"></p>
+
+<table border="1" cellpadding="6">
+  <thead><tr><th>Nombre</th><th>DNI</th><th>Dirección</th><th>Acciones</th></tr></thead>
+  <tbody id="tabla"></tbody>
+</table>
+
+<script>
+const $ = id => document.getElementById(id);
+
+async function cargar() {
+  const filas = await (await fetch('/alumnos')).json();
+  $('tabla').innerHTML = '';
+  filas.forEach(a => {
+    const tr = document.createElement('tr');
+    [a.nombre, a.dni, a.direccion].forEach(texto => {
+      const td = document.createElement('td');
+      td.textContent = texto;
+      tr.appendChild(td);
+    });
+
+    const acciones = document.createElement('td');
+    const editar = document.createElement('button');
+    editar.textContent = 'Editar';
+    editar.onclick = () => {
+      $('id').value = a.id;
+      $('nombre').value = a.nombre;
+      $('dni').value = a.dni;
+      $('direccion').value = a.direccion;
+    };
+    const borrar = document.createElement('button');
+    borrar.textContent = 'Borrar';
+    borrar.onclick = async () => {
+      if (confirm('¿Borrar a ' + a.nombre + '?')) {
+        await fetch('/alumnos/' + a.id, { method: 'DELETE' });
+        cargar();
+      }
+    };
+    acciones.append(editar, borrar);
+    tr.appendChild(acciones);
+    $('tabla').appendChild(tr);
+  });
+}
+
+$('form').onsubmit = async e => {
+  e.preventDefault();
+  const datos = { nombre: $('nombre').value, dni: $('dni').value, direccion: $('direccion').value };
+  const id = $('id').value;
+  const resp = await fetch(id ? '/alumnos/' + id : '/alumnos', {
+    method: id ? 'PUT' : 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(datos)
+  });
+  const resultado = await resp.json();
+  $('msg').textContent = resp.ok ? 'Guardado correctamente' : resultado.error;
+  if (resp.ok) { $('form').reset(); $('id').value = ''; cargar(); }
+};
+
+cargar();
+</script>
+</body>
+</html>
