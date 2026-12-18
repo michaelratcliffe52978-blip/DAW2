@@ -1,4 +1,7 @@
 //EL EXMAEN SERÁ UN EJERCICIO COMO ESTE Y EL HTML NOS LO DARÁ 
+//EN EL EXAMEN UN EJRCICIO DE BOTONES, UNA TABLA, LOS ENUNCIADOS PARECIDOS, USAR UN MAPA PARA LOS MARGENES, HACER UNA FUNCION PARA QUE ME CALCULE LA ANCHURA...
+//SASS ESTARA INSTALADO EN EL ORDENADOR
+//NOS LO DEJARA LINKADO EL BOOSTRAP
 
 //Sistemas de colores
 $color-error: #ff0000;
@@ -77,17 +80,20 @@ $fin: 11;
 }
 
 //Numero de elementos máximos que voy a tener
-$num_elementos: 8;
+$num_elementos: 4;
 
 //Función que devuelve la anchura correspondiente al elemento
 @function anchuraCol($i){
-    @return calc($i/$num_elementos)*100+ "%";
+    @return calc(
+        #{math.div($i, $num_elementos) * 100 - #{$margen}}
+    );
 }
 
 //Bucle para generar las clases
 @for $i from 1 through $num_elementos {
 .row > .col-#{$i}{
     width: #{anchuraCol($i)};
+    box-sizing: border-box;
   }
 }
 
